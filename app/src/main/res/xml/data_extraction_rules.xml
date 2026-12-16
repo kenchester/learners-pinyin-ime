@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: cloud backup and device-to-device transfer carry the deck, not the dictionary. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="user_progress.db" />
+        <include domain="database" path="user_progress.db-wal" />
+        <include domain="sharedpref" path="keyboard.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="user_progress.db" />
+        <include domain="database" path="user_progress.db-wal" />
+        <include domain="sharedpref" path="keyboard.xml" />
+    </device-transfer>
+</data-extraction-rules>

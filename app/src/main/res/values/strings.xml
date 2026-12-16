@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Learner\'s Pinyin</string>
+    <string name="ime_name">Learner\'s Pinyin</string>
+    <string name="subtype_pinyin">Pinyin (learner)</string>
+</resources>

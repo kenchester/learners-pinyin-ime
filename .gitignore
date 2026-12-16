@@ -1,0 +1,11 @@
+build/
+*.pyc
+__pycache__/
+.gradle/
+local.properties
+/app/build/
+.idea/
+*.iml
+.DS_Store
+*.apk
+app/src/main/assets/learner_dict.sqlite

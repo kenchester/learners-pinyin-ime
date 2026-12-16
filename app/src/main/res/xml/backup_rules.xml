@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup (Android 11 and older): only the learner's own data, never the 30 MB dictionary copy. -->
+<full-backup-content>
+    <include domain="database" path="user_progress.db" />
+    <include domain="database" path="user_progress.db-wal" />
+    <include domain="sharedpref" path="keyboard.xml" />
+</full-backup-content>
