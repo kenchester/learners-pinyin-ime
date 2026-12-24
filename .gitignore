@@ -9,3 +9,7 @@ local.properties
 .DS_Store
 *.apk
 app/src/main/assets/learner_dict.sqlite
+.build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
