@@ -43,6 +43,10 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
     private let drawer = DrawerView()
     private let review = ReviewPromptView()
     private let deckList = DeckListView()
+    private let practice = PracticeView()
+    private let grid = CandidateGridView()
+    private let expandButton = UIButton(type: .system)
+    private var gridOpen = false
 
     private let speaker = Speaker()
     private let defaults = UserDefaults.standard
@@ -130,9 +134,25 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
         deckList.onClose = { [weak self] in self?.deckList.isHidden = true; self?.showReviewIfDue() }
         deckList.onInsert = { [weak self] in self?.textDocumentProxy.insertText($0) }
         deckList.onRemove = { [weak self] in self?.deck.setInDeck($0, false) }
-        [drawer, review, deckList].forEach { $0.isHidden = true }
+        deckList.onDrill = { [weak self] in self?.startPractice(.flip) }
+        deckList.onToneDrill = { [weak self] in self?.startPractice(.tone) }
+        deckList.onExport = { [weak self] anki in self?.exportDeck(anki: anki) }
+        practice.onClose = { [weak self] in self?.practice.isHidden = true; self?.openDeck() }
+        practice.onSpeak = { [weak self] in self?.speak($0) }
+        practice.onReview = { [weak self] w, ok in self?.deck.review(w, correct: ok) }
+        grid.onPick = { [weak self] e in self?.closeGrid(); self?.composer?.pick(e) }
+        grid.onMore = { [weak self] e in self?.closeGrid(); self?.openMore(e) }
+        expandButton.setTitle("▼", for: .normal)
+        expandButton.titleLabel?.font = .systemFont(ofSize: 14, weight: .bold)
+        expandButton.setTitleColor(Palette.textPrimary, for: .normal)
+        expandButton.backgroundColor = Palette.cardFooter
+        expandButton.layer.cornerRadius = 8
+        expandButton.accessibilityIdentifier = "expand"
+        expandButton.addTarget(self, action: #selector(toggleGrid), for: .touchUpInside)
+        expandButton.isHidden = true
+        [drawer, review, deckList, practice, grid].forEach { $0.isHidden = true }
 
-        for v in [pinyinPill, tonePill, englishPill, scriptPill, deckPill, composeLabel, noteLabel, toneBar, strip, qwerty, review, drawer, deckList] as [UIView] {
+        for v in [pinyinPill, tonePill, englishPill, scriptPill, deckPill, composeLabel, noteLabel, toneBar, strip, qwerty, review, drawer, grid, expandButton, deckList, practice] as [UIView] {
             root.addSubview(v)
         }
         loadDictionary()
@@ -229,7 +249,10 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
             root.addSubview(b)
             return b
         }
-        if st.composing { drawer.isHidden = true; deckList.isHidden = true; review.isHidden = true }
+        grid.submit(st.candidates, traditional: composer?.traditional ?? false, showPinyin: st.showPinyin || alwaysPinyin)
+        expandButton.isHidden = !(st.candidates.count > 5)
+        if st.candidates.count <= 5 { closeGrid() }
+        if st.composing { drawer.isHidden = true; deckList.isHidden = true; practice.isHidden = true; review.isHidden = true }
         else if st.candidates.isEmpty { showReviewIfDue() }
         else { review.isHidden = true }
         view.setNeedsLayout()
@@ -256,9 +279,10 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
             cx += bw + 6
         }
         let rightX = max(cx, w * 0.45)
-        noteLabel.frame = CGRect(x: rightX, y: cy, width: w - rightX - 8, height: composeH)
+        noteLabel.frame = CGRect(x: rightX, y: cy, width: w - rightX - 50, height: composeH)
         let tbw: CGFloat = 5 * 28 + 4 * 3
-        toneBar.frame = CGRect(x: w - tbw - 8, y: cy + 1, width: tbw, height: composeH - 2)
+        toneBar.frame = CGRect(x: w - tbw - 50, y: cy + 1, width: tbw, height: composeH - 2)
+        expandButton.frame = CGRect(x: w - 42, y: cy + 1, width: 36, height: composeH - 2)
         let sy = cy + composeH
         strip.frame = CGRect(x: 0, y: sy, width: w, height: stripH)
         review.frame = strip.frame.insetBy(dx: 4, dy: 2)
@@ -266,6 +290,8 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
         qwerty.frame = CGRect(x: 0, y: qy, width: w, height: root.bounds.height - qy)
         drawer.frame = CGRect(x: 0, y: sy, width: w, height: stripH + qwerty.frame.height * 0.5)
         deckList.frame = CGRect(x: 0, y: pillsH, width: w, height: root.bounds.height - pillsH)
+        practice.frame = deckList.frame
+        grid.frame = CGRect(x: 0, y: sy, width: w, height: root.bounds.height - sy)
     }
 
     // MARK: - toolbar
@@ -307,6 +333,37 @@ final class KeyboardViewController: UIInputViewController, QwertyDelegate {
 
     @objc private func toneTapped(_ b: UIButton) { composer?.toneDigit(b.tag) }
     @objc private func chipTapped(_ b: UIButton) { composer?.pickAlternative(lastState.alternatives[b.tag]) }
+
+    @objc private func toggleGrid() { gridOpen ? closeGrid() : openGrid() }
+
+    private func openGrid() {
+        gridOpen = true
+        grid.isHidden = false
+        expandButton.setTitle("▲", for: .normal)
+    }
+
+    private func closeGrid() {
+        gridOpen = false
+        grid.isHidden = true
+        expandButton.setTitle("▼", for: .normal)
+    }
+
+    private func startPractice(_ mode: PracticeView.Mode) {
+        let words = mode == .flip ? Array(deck.drillQueue().prefix(20)) : ToneDrill.queue(from: deck.all())
+        guard !words.isEmpty else { return }
+        deckList.isHidden = true
+        practice.isHidden = false
+        practice.start(mode, words: words)
+    }
+
+    /// A keyboard cannot open the share sheet, so the export is typed into the text field: copy it from there.
+    private func exportDeck(anki: Bool) {
+        let words = deck.deck()
+        guard !words.isEmpty else { return }
+        textDocumentProxy.insertText(anki ? DeckExport.anki(words) : DeckExport.csv(words))
+        deckList.isHidden = true
+        noteLabel.text = anki ? "Anki file typed above: copy it into a .txt file" : "CSV typed above: copy it into a .csv file"
+    }
 
     // MARK: - drawer, review, speech
 

@@ -89,4 +89,58 @@ final class KeyboardUITests: XCTestCase {
         sleep(1)
         shot("09-xian")
     }
+
+    func testPracticeAndExport() {
+        // Save two words via More, then use the deck screen.
+        for (typed, hanzi) in [("cesuo", "厕所"), ("tian", "天")] {
+            type(typed)
+            let card = el("card-\(hanzi)")
+            XCTAssertTrue(card.waitForExistence(timeout: 3))
+            card.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)).tap()
+            el("✕").tap()
+            for _ in typed { el("key-⌫").tap() }
+        }
+        el("Deck").tap()
+        XCTAssertTrue(el("deck-drill").waitForExistence(timeout: 3))
+        shot("10-deck-actions")
+
+        // Tone drill: answer every card (right or wrong), reach the summary.
+        el("deck-tones").tap()
+        for _ in 0..<2 {
+            XCTAssertTrue(el("practice-hanzi").waitForExistence(timeout: 3))
+            for _ in 0..<2 where !el("practice-next").exists { el("tone-4").tap() }
+            if !el("practice-next").exists { el("tone-4").tap() }
+            if el("practice-next").waitForExistence(timeout: 2) { shot("11-tone-result"); el("practice-next").tap() }
+        }
+        XCTAssertTrue(el("practice-summary").waitForExistence(timeout: 3))
+        shot("12-tone-summary")
+        el("practice-done").tap()
+
+        // Flip drill.
+        el("deck-drill").tap()
+        XCTAssertTrue(el("practice-reveal").waitForExistence(timeout: 3))
+        el("practice-reveal").tap()
+        shot("13-flip-answer")
+        el("practice-got").tap()
+        el("practice-reveal").tap()
+        el("practice-again").tap()
+        XCTAssertTrue(el("practice-summary").waitForExistence(timeout: 3))
+        el("practice-done").tap()
+
+        // CSV is typed into the field.
+        el("deck-csv").tap()
+        let text = app.textFields.firstMatch.value as? String ?? ""
+        XCTAssertTrue(text.hasPrefix("hanzi,traditional,pinyin,meaning"), "got: \(text.prefix(60))")
+        XCTAssertTrue(text.contains("厕所"))
+        shot("14-csv")
+    }
+
+    func testExpandedGrid() {
+        type("ji")
+        XCTAssertTrue(el("expand").waitForExistence(timeout: 3))
+        el("expand").tap()
+        sleep(1)
+        shot("15-grid")
+        el("expand").tap()
+    }
 }

@@ -36,12 +36,20 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-// The dictionary is generated, not committed. Fail early rather than ship a keyboard without one.
+// The dictionary is generated, not committed. The first build downloads the sources and builds it (a few minutes,
+// needs Python 3 and an internet connection); later builds reuse the file.
+val dictionaryFile = layout.projectDirectory.file("src/main/assets/learner_dict.sqlite").asFile
+val buildDictionary by tasks.registering(Exec::class) {
+    onlyIf { !dictionaryFile.exists() }
+    workingDir = rootDir
+    val python = if (org.gradle.internal.os.OperatingSystem.current().isWindows) "python" else "python3"
+    commandLine(python, "-I", "scripts/build_dict.py")
+}
 val checkDictionary by tasks.registering {
-    val db = layout.projectDirectory.file("src/main/assets/learner_dict.sqlite").asFile
+    dependsOn(buildDictionary)
     doLast {
-        if (!db.exists()) {
-            throw GradleException("Dictionary missing. Run: python3 -I scripts/build_dict.py")
+        if (!dictionaryFile.exists()) {
+            throw GradleException("Dictionary missing. Install Python 3 from python.org, then build again.")
         }
     }
 }

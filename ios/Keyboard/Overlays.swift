@@ -221,6 +221,11 @@ final class DeckListView: UIView, UITableViewDataSource, UITableViewDelegate {
     var onClose: (() -> Void)?
     var onInsert: ((String) -> Void)?
     var onRemove: ((WordProgress) -> Void)?
+    var onDrill: (() -> Void)?
+    var onToneDrill: (() -> Void)?
+    var onExport: ((Bool) -> Void)?  // true = Anki, false = CSV
+    private let stats = UILabel()
+    private let actions = UIStackView()
     private let header = UILabel()
     private let table = UITableView()
     private let done = pill("Done")
@@ -237,7 +242,19 @@ final class DeckListView: UIView, UITableViewDataSource, UITableViewDelegate {
         table.rowHeight = 44
         table.register(UITableViewCell.self, forCellReuseIdentifier: "row")
         done.addTarget(self, action: #selector(closeTapped), for: .touchUpInside)
-        [header, table, done].forEach { addSubview($0) }
+        stats.font = .systemFont(ofSize: 12)
+        stats.textColor = Palette.textSecondary
+        actions.axis = .horizontal
+        actions.spacing = 6
+        actions.distribution = .fillEqually
+        for (title, id, sel) in [("Drill", "deck-drill", #selector(drillTapped)), ("Tones", "deck-tones", #selector(tonesTapped)),
+                                 ("CSV", "deck-csv", #selector(csvTapped)), ("Anki", "deck-anki", #selector(ankiTapped))] {
+            let b = pill(title)
+            b.accessibilityIdentifier = id
+            b.addTarget(self, action: sel, for: .touchUpInside)
+            actions.addArrangedSubview(b)
+        }
+        [header, stats, actions, table, done].forEach { addSubview($0) }
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -246,11 +263,15 @@ final class DeckListView: UIView, UITableViewDataSource, UITableViewDelegate {
         super.layoutSubviews()
         header.frame = CGRect(x: 12, y: 6, width: bounds.width - 100, height: 28)
         done.frame = CGRect(x: bounds.width - 76, y: 6, width: 66, height: 28)
-        table.frame = CGRect(x: 0, y: 38, width: bounds.width, height: bounds.height - 38)
+        stats.frame = CGRect(x: 12, y: 36, width: bounds.width - 24, height: 16)
+        actions.frame = CGRect(x: 10, y: 56, width: bounds.width - 20, height: 30)
+        table.frame = CGRect(x: 0, y: 92, width: bounds.width, height: bounds.height - 92)
     }
 
     func show(_ words: [WordProgress]) {
         rows = words
+        stats.text = ToneStats.summary(words)
+        actions.isHidden = words.isEmpty
         header.text = words.isEmpty ? "Deck is empty. Tap More on a word to save it." : "Deck · \(words.count) \(words.count == 1 ? "word" : "words")"
         table.reloadData()
     }
@@ -286,4 +307,8 @@ final class DeckListView: UIView, UITableViewDataSource, UITableViewDelegate {
     }
 
     @objc private func closeTapped() { onClose?() }
+    @objc private func drillTapped() { onDrill?() }
+    @objc private func tonesTapped() { onToneDrill?() }
+    @objc private func csvTapped() { onExport?(false) }
+    @objc private func ankiTapped() { onExport?(true) }
 }

@@ -64,6 +64,11 @@ public final class DeckStore {
 
     public func deck() -> [WordProgress] { all().filter { $0.inDeck } }
 
+    /// Flip-drill order: weakest box first, then the card seen longest ago, then the most looked-up.
+    public func drillQueue() -> [WordProgress] {
+        deck().sorted { ($0.box, $0.lastReviewedAt, -$0.lookupCount) < ($1.box, $1.lastReviewedAt, -$1.lookupCount) }
+    }
+
     public func find(_ e: LexiconEntry) -> WordProgress? {
         lock.lock(); defer { lock.unlock() }
         return words[e.simplified + "|" + e.pinyinNum]

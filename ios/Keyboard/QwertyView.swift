@@ -23,6 +23,8 @@ final class QwertyView: UIView {
     private var enterTitle = "⏎"
     private var lastShiftTap = Date.distantPast
     var showsGlobe = true { didSet { rebuild() } }
+    private let bubble = UILabel()
+    private var bubbleKey: KeyButton?
 
     private let letterRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
     private let symbolRows = ["1234567890", "，。？！；：、“”", "…（）《》—·"]
@@ -48,6 +50,10 @@ final class QwertyView: UIView {
         k.special = special
         k.weight = weight
         k.onTap = action
+        if title.count == 1 && title.first!.isLetter || (layer_ == .symbols && title.count == 1) {
+            k.addTarget(self, action: #selector(previewOn(_:)), for: .touchDown)
+            k.addTarget(self, action: #selector(previewOff), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+        }
         k.isAccessibilityElement = true
         k.accessibilityLabel = title
         k.accessibilityIdentifier = "key-" + title
@@ -111,9 +117,28 @@ final class QwertyView: UIView {
         bottom.append(enter)
         rows.append(bottom)
         for r in rows { for k in r { addSubview(k) } }
+        bubble.isHidden = true
+        bubble.font = .systemFont(ofSize: 32)
+        bubble.textAlignment = .center
+        bubble.textColor = Palette.textPrimary
+        bubble.backgroundColor = Palette.key
+        bubble.layer.cornerRadius = 8
+        bubble.clipsToBounds = true
+        bubble.isUserInteractionEnabled = false
+        addSubview(bubble)
         applyShift()
         setNeedsLayout()
     }
+
+    @objc private func previewOn(_ k: KeyButton) {
+        guard let t = k.label.text else { return }
+        bubble.text = t
+        bubble.frame = CGRect(x: k.frame.midX - k.frame.width * 0.75, y: k.frame.minY - 54, width: k.frame.width * 1.5, height: 56)
+        bubble.isHidden = false
+        bringSubviewToFront(bubble)
+    }
+
+    @objc private func previewOff() { bubble.isHidden = true }
 
     private func tapShift() {
         let now = Date()

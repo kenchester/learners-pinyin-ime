@@ -13,6 +13,7 @@
 		5442BAEA347082C95D8BD293 /* LearnerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4A58347818F12761352EF347 /* LearnerCore */; };
 		54D16146EFB89B4BE87A367B /* KeyboardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE542F9C5ED0D7E422402DDB /* KeyboardUITests.swift */; };
 		54E8C81D9B4BB563CAA67FB4 /* LearnersKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		62765B2CEF2F5D02F5396B8B /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BDA0CA30DA090DAFFB4B9D /* Practice.swift */; };
 		8C076C087FF00147CAF55564 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA8267CDC81B2011E670509B /* Palette.swift */; };
 		A906AE80723B214DE6310EBC /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC0EFA2A93030B4E26F7F48 /* KeyboardViewController.swift */; };
 		E1C0FC7EE11785EE8CC0AF03 /* Overlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A88D89796D90EE5B3FDB /* Overlays.swift */; };
@@ -58,6 +59,7 @@
 		2D198D1958A4F89ECCC36CF3 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
 		4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LearnersKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4EC0EFA2A93030B4E26F7F48 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		83BDA0CA30DA090DAFFB4B9D /* Practice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Practice.swift; sourceTree = "<group>"; };
 		8D9D4F959D270D519B52502C /* KeyButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyButton.swift; sourceTree = "<group>"; };
 		92C9997770D2D31D513EDE0D /* learner_dict.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = learner_dict.sqlite; sourceTree = "<group>"; };
 		A08D914779E96E8608F8C055 /* ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ios; path = .; sourceTree = SOURCE_ROOT; };
@@ -170,6 +172,7 @@
 				8D9D4F959D270D519B52502C /* KeyButton.swift */,
 				FBB1A88D89796D90EE5B3FDB /* Overlays.swift */,
 				AA8267CDC81B2011E670509B /* Palette.swift */,
+				83BDA0CA30DA090DAFFB4B9D /* Practice.swift */,
 				224F1B48E1C33CE8D036AD09 /* QwertyView.swift */,
 				2D198D1958A4F89ECCC36CF3 /* Speaker.swift */,
 			);
@@ -191,7 +194,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 464375A6E4FB4FCDBDE9A8A5 /* Build configuration list for PBXNativeTarget "LearnersKeyboard" */;
 			buildPhases = (
-				821B590FF1644B6C072C545F /* Check dictionary */,
+				77CC397FF1315520A4EAB3D3 /* Build dictionary if missing */,
 				C1F7EE463D9E44513AF9ADBA /* Sources */,
 				B1C1388F802039D869717D55 /* Resources */,
 				BD95D3E61F7D9DD2635839D7 /* Frameworks */,
@@ -302,7 +305,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		821B590FF1644B6C072C545F /* Check dictionary */ = {
+		77CC397FF1315520A4EAB3D3 /* Build dictionary if missing */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -312,14 +315,14 @@
 			);
 			inputPaths = (
 			);
-			name = "Check dictionary";
+			name = "Build dictionary if missing";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ ! -f \"$SRCROOT/../app/src/main/assets/learner_dict.sqlite\" ]; then\n  echo \"error: dictionary missing. Run: python3 -I scripts/build_dict.py (from the repo root)\"\n  exit 1\nfi\n";
+			shellScript = "DB=\"$SRCROOT/../app/src/main/assets/learner_dict.sqlite\"\nif [ ! -f \"$DB\" ]; then\n  echo \"note: building the dictionary (first build only, a few minutes, needs internet)\"\n  /usr/bin/python3 -I \"$SRCROOT/../scripts/build_dict.py\" || { echo \"error: dictionary build failed\"; exit 1; }\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -341,6 +344,7 @@
 				A906AE80723B214DE6310EBC /* KeyboardViewController.swift in Sources */,
 				E1C0FC7EE11785EE8CC0AF03 /* Overlays.swift in Sources */,
 				8C076C087FF00147CAF55564 /* Palette.swift in Sources */,
+				62765B2CEF2F5D02F5396B8B /* Practice.swift in Sources */,
 				EB7FB79869D7ABCBEB6AA5F4 /* QwertyView.swift in Sources */,
 				182187956A401311667CC667 /* Speaker.swift in Sources */,
 			);
@@ -472,6 +476,7 @@
 		88EA06AFFF590C8B342A9DE3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -571,6 +576,7 @@
 		AF282754F2D9ADE44B93DB55 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
