@@ -1,0 +1,660 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05CD9E79B58B2F7C55227525 /* learner_dict.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 92C9997770D2D31D513EDE0D /* learner_dict.sqlite */; };
+		093B635D0121BA9692C7DDB9 /* KeyButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9D4F959D270D519B52502C /* KeyButton.swift */; };
+		182187956A401311667CC667 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D198D1958A4F89ECCC36CF3 /* Speaker.swift */; };
+		5442BAEA347082C95D8BD293 /* LearnerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4A58347818F12761352EF347 /* LearnerCore */; };
+		54D16146EFB89B4BE87A367B /* KeyboardUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE542F9C5ED0D7E422402DDB /* KeyboardUITests.swift */; };
+		54E8C81D9B4BB563CAA67FB4 /* LearnersKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8C076C087FF00147CAF55564 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA8267CDC81B2011E670509B /* Palette.swift */; };
+		A906AE80723B214DE6310EBC /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC0EFA2A93030B4E26F7F48 /* KeyboardViewController.swift */; };
+		E1C0FC7EE11785EE8CC0AF03 /* Overlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB1A88D89796D90EE5B3FDB /* Overlays.swift */; };
+		EB7FB79869D7ABCBEB6AA5F4 /* QwertyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224F1B48E1C33CE8D036AD09 /* QwertyView.swift */; };
+		FD83B6705C0A65A242D14595 /* LearnersPinyinApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003AEA1D75A172A6829B2B9C /* LearnersPinyinApp.swift */; };
+		FECEDF34777BD272E3691B8B /* CandidateStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0BD7BFCA54C54C70B66B1F /* CandidateStrip.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		27D5CA400277755A63F37F74 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E0A1855703F67474B917AAC0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 09EBB93F144AC4DFE8E7FA35;
+			remoteInfo = LearnersPinyin;
+		};
+		6621EB4B6324BA2399098EC3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E0A1855703F67474B917AAC0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 03FCE8D9C0777401942B1963;
+			remoteInfo = LearnersKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		674DC4554D9A0D58743C7648 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				54E8C81D9B4BB563CAA67FB4 /* LearnersKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		003AEA1D75A172A6829B2B9C /* LearnersPinyinApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnersPinyinApp.swift; sourceTree = "<group>"; };
+		224F1B48E1C33CE8D036AD09 /* QwertyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QwertyView.swift; sourceTree = "<group>"; };
+		2D198D1958A4F89ECCC36CF3 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LearnersKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EC0EFA2A93030B4E26F7F48 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		8D9D4F959D270D519B52502C /* KeyButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyButton.swift; sourceTree = "<group>"; };
+		92C9997770D2D31D513EDE0D /* learner_dict.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = learner_dict.sqlite; sourceTree = "<group>"; };
+		A08D914779E96E8608F8C055 /* ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ios; path = .; sourceTree = SOURCE_ROOT; };
+		AA8267CDC81B2011E670509B /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		AAF65538CD2AE73FF95095AB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AF0BD7BFCA54C54C70B66B1F /* CandidateStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateStrip.swift; sourceTree = "<group>"; };
+		C2E57BFB7EF0A74B13F7ECB6 /* LearnersUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LearnersUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE542F9C5ED0D7E422402DDB /* KeyboardUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardUITests.swift; sourceTree = "<group>"; };
+		F6677252930A116F70BB66DD /* LearnersPinyin.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LearnersPinyin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBB1A88D89796D90EE5B3FDB /* Overlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overlays.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BD95D3E61F7D9DD2635839D7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5442BAEA347082C95D8BD293 /* LearnerCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		515E422ABC3E9AEEC696EDE9 /* main */ = {
+			isa = PBXGroup;
+			children = (
+				636A6733DF67E77BD524507B /* assets */,
+			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		54E51416F5E592F3027C6E1E /* app */ = {
+			isa = PBXGroup;
+			children = (
+				85947FE947F02F080C06679A /* src */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		5A798AF3B50B24200E28259E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A08D914779E96E8608F8C055 /* ios */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		62F3FBF4725FB0339C25313A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */,
+				F6677252930A116F70BB66DD /* LearnersPinyin.app */,
+				C2E57BFB7EF0A74B13F7ECB6 /* LearnersUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		636A6733DF67E77BD524507B /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				92C9997770D2D31D513EDE0D /* learner_dict.sqlite */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		77621089E06BE125AF0251D2 /* learners-pinyin-ime */ = {
+			isa = PBXGroup;
+			children = (
+				54E51416F5E592F3027C6E1E /* app */,
+			);
+			name = "learners-pinyin-ime";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		85947FE947F02F080C06679A /* src */ = {
+			isa = PBXGroup;
+			children = (
+				515E422ABC3E9AEEC696EDE9 /* main */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		8615D446813C2C3642937975 = {
+			isa = PBXGroup;
+			children = (
+				C254B7E9A8F4D8016A28A16A /* App */,
+				A5977900D2CF8CDC6058CD63 /* Keyboard */,
+				77621089E06BE125AF0251D2 /* learners-pinyin-ime */,
+				5A798AF3B50B24200E28259E /* Packages */,
+				91B10A2AB48052F698AC29CA /* UITests */,
+				62F3FBF4725FB0339C25313A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		91B10A2AB48052F698AC29CA /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				DE542F9C5ED0D7E422402DDB /* KeyboardUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		A5977900D2CF8CDC6058CD63 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				AF0BD7BFCA54C54C70B66B1F /* CandidateStrip.swift */,
+				AAF65538CD2AE73FF95095AB /* Info.plist */,
+				4EC0EFA2A93030B4E26F7F48 /* KeyboardViewController.swift */,
+				8D9D4F959D270D519B52502C /* KeyButton.swift */,
+				FBB1A88D89796D90EE5B3FDB /* Overlays.swift */,
+				AA8267CDC81B2011E670509B /* Palette.swift */,
+				224F1B48E1C33CE8D036AD09 /* QwertyView.swift */,
+				2D198D1958A4F89ECCC36CF3 /* Speaker.swift */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		C254B7E9A8F4D8016A28A16A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				003AEA1D75A172A6829B2B9C /* LearnersPinyinApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		03FCE8D9C0777401942B1963 /* LearnersKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 464375A6E4FB4FCDBDE9A8A5 /* Build configuration list for PBXNativeTarget "LearnersKeyboard" */;
+			buildPhases = (
+				821B590FF1644B6C072C545F /* Check dictionary */,
+				C1F7EE463D9E44513AF9ADBA /* Sources */,
+				B1C1388F802039D869717D55 /* Resources */,
+				BD95D3E61F7D9DD2635839D7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LearnersKeyboard;
+			packageProductDependencies = (
+				4A58347818F12761352EF347 /* LearnerCore */,
+			);
+			productName = LearnersKeyboard;
+			productReference = 4559F346CF478E0C853057B3 /* LearnersKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		09EBB93F144AC4DFE8E7FA35 /* LearnersPinyin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 59EE0ABB257A9E75940CEB07 /* Build configuration list for PBXNativeTarget "LearnersPinyin" */;
+			buildPhases = (
+				8564A8C7674DEB4367B52AF3 /* Sources */,
+				674DC4554D9A0D58743C7648 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CD3D893DF4537F887F566ECA /* PBXTargetDependency */,
+			);
+			name = LearnersPinyin;
+			packageProductDependencies = (
+			);
+			productName = LearnersPinyin;
+			productReference = F6677252930A116F70BB66DD /* LearnersPinyin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4FC63676253FBD11C06A48C2 /* LearnersUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16C4A7EA128972F175B6AC5A /* Build configuration list for PBXNativeTarget "LearnersUITests" */;
+			buildPhases = (
+				F4CB8DBD9627C084D20BD301 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				84E6F9AD5B8EDA25B2A36B6E /* PBXTargetDependency */,
+			);
+			name = LearnersUITests;
+			packageProductDependencies = (
+			);
+			productName = LearnersUITests;
+			productReference = C2E57BFB7EF0A74B13F7ECB6 /* LearnersUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E0A1855703F67474B917AAC0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					03FCE8D9C0777401942B1963 = {
+						ProvisioningStyle = Automatic;
+					};
+					09EBB93F144AC4DFE8E7FA35 = {
+						ProvisioningStyle = Automatic;
+					};
+					4FC63676253FBD11C06A48C2 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 09EBB93F144AC4DFE8E7FA35;
+					};
+				};
+			};
+			buildConfigurationList = 5DC84A0298D53D00B14C0535 /* Build configuration list for PBXProject "LearnersPinyin" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8615D446813C2C3642937975;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C3BF5A1B35866F70A18E244A /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 62F3FBF4725FB0339C25313A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				09EBB93F144AC4DFE8E7FA35 /* LearnersPinyin */,
+				03FCE8D9C0777401942B1963 /* LearnersKeyboard */,
+				4FC63676253FBD11C06A48C2 /* LearnersUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B1C1388F802039D869717D55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05CD9E79B58B2F7C55227525 /* learner_dict.sqlite in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		821B590FF1644B6C072C545F /* Check dictionary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check dictionary";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ ! -f \"$SRCROOT/../app/src/main/assets/learner_dict.sqlite\" ]; then\n  echo \"error: dictionary missing. Run: python3 -I scripts/build_dict.py (from the repo root)\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8564A8C7674DEB4367B52AF3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD83B6705C0A65A242D14595 /* LearnersPinyinApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1F7EE463D9E44513AF9ADBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FECEDF34777BD272E3691B8B /* CandidateStrip.swift in Sources */,
+				093B635D0121BA9692C7DDB9 /* KeyButton.swift in Sources */,
+				A906AE80723B214DE6310EBC /* KeyboardViewController.swift in Sources */,
+				E1C0FC7EE11785EE8CC0AF03 /* Overlays.swift in Sources */,
+				8C076C087FF00147CAF55564 /* Palette.swift in Sources */,
+				EB7FB79869D7ABCBEB6AA5F4 /* QwertyView.swift in Sources */,
+				182187956A401311667CC667 /* Speaker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4CB8DBD9627C084D20BD301 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54D16146EFB89B4BE87A367B /* KeyboardUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		84E6F9AD5B8EDA25B2A36B6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 09EBB93F144AC4DFE8E7FA35 /* LearnersPinyin */;
+			targetProxy = 27D5CA400277755A63F37F74 /* PBXContainerItemProxy */;
+		};
+		CD3D893DF4537F887F566ECA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 03FCE8D9C0777401942B1963 /* LearnersKeyboard */;
+			targetProxy = 6621EB4B6324BA2399098EC3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0BB89A612D6660239D632024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1A7DF4DC280EB31FAC8AD4A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Learner's Pinyin";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		79969FED3661EC7BC6371A5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Learner's Pinyin";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		88EA06AFFF590C8B342A9DE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8CD77C02B76CB7653A959BC0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		91E454F8E1D8F59FDF69CC9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LearnersPinyin;
+			};
+			name = Debug;
+		};
+		AF282754F2D9ADE44B93DB55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8C31EA450B83A6AE8852A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.learnerspinyin.ios.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LearnersPinyin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		16C4A7EA128972F175B6AC5A /* Build configuration list for PBXNativeTarget "LearnersUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91E454F8E1D8F59FDF69CC9F /* Debug */,
+				C8C31EA450B83A6AE8852A89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		464375A6E4FB4FCDBDE9A8A5 /* Build configuration list for PBXNativeTarget "LearnersKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF282754F2D9ADE44B93DB55 /* Debug */,
+				88EA06AFFF590C8B342A9DE3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		59EE0ABB257A9E75940CEB07 /* Build configuration list for PBXNativeTarget "LearnersPinyin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79969FED3661EC7BC6371A5F /* Debug */,
+				1A7DF4DC280EB31FAC8AD4A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5DC84A0298D53D00B14C0535 /* Build configuration list for PBXProject "LearnersPinyin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CD77C02B76CB7653A959BC0 /* Debug */,
+				0BB89A612D6660239D632024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C3BF5A1B35866F70A18E244A /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4A58347818F12761352EF347 /* LearnerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LearnerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E0A1855703F67474B917AAC0 /* Project object */;
+}

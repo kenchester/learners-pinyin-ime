@@ -1,59 +1,70 @@
-# iOS port
+# iOS
 
-Status: the **core is ported and tested**; the keyboard extension and companion app are **not started**
-because they need Xcode (this repo's author has only the Command Line Tools so far).
+An iPhone keyboard extension plus a small setup app, sharing the Android app's dictionary and typing logic.
+It needs **no paid Apple Developer account** and **no "Allow Full Access"**.
 
-## What exists: `LearnerCore`
+Status: builds and runs in the iOS Simulator; the automated UI tests below pass. It has not been tried on a
+physical iPhone yet.
 
-A Swift package, line-for-line port of the Android engine, using the same `learner_dict.sqlite`:
+## Run it
 
-| Swift | Kotlin original |
+You need Xcode (free) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) only if you change `project.yml`
+(the generated `LearnersPinyin.xcodeproj` is committed).
+
+```sh
+python3 -I scripts/build_dict.py          # from the repo root: the dictionary is not in git (DATA_SOURCES.md)
+cd ios
+open LearnersPinyin.xcodeproj             # pick an iPhone simulator, press Run
+```
+
+Then, in the simulator or on a phone: Settings > General > Keyboard > Keyboards > Add New Keyboard >
+Learner's Pinyin. In any text field, tap the globe key to switch to it.
+
+**On your own iPhone, free:** in Xcode select each target (`LearnersPinyin` and `LearnersKeyboard`), open
+Signing & Capabilities, tick Automatically manage signing and choose your Personal Team (a free Apple ID).
+Builds installed this way expire after 7 days; run again to renew. The App Store, TestFlight and longer
+installs need the paid program, and nothing here does.
+
+## Tests
+
+```sh
+swift test                                 # LearnerCore: 41 tests (segmenter, lookup, typing logic, deck, schedule)
+
+xcodebuild test -project LearnersPinyin.xcodeproj -scheme LearnersPinyin \
+  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+```
+
+The UI tests add the keyboard to the simulator, switch to it, type, pick cards, open More and the deck,
+and save screenshots to `$TEST_RUNNER_SHOT_DIR`. To add the keyboard to a simulator by hand:
+
+```sh
+xcrun simctl spawn booted defaults write .GlobalPreferences AppleKeyboards -array \
+  "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji" "com.learnerspinyin.ios.keyboard"
+```
+then restart the simulator.
+
+## Layout
+
+| Path | What |
 | --- | --- |
-| `PinyinSegmenter` | `engine/PinyinSegmenter.kt` |
-| `Lexicon` (candidates, English lookup, detail drawer) | `engine/LexiconRepository.kt` |
-| `ClassifierPredictor` | `engine/ClassifierPredictor.kt` |
-| `Schedule`, `WordProgress` | `companion/Review.kt` |
+| `Sources/LearnerCore` | Platform-independent Swift package: `PinyinSegmenter`, `Lexicon` (SQLite), `Composer` (the typing state machine), `DeckStore`, `Schedule`, `ClassifierPredictor`. Ports of the Kotlin engine. |
+| `Keyboard/` | The keyboard extension (UIKit): QWERTY, gloss-card strip, More drawer, review prompt, deck list, speech. |
+| `App/` | The container app (SwiftUI): setup steps and a text field to try it. |
+| `UITests/` | Simulator UI tests. |
+| `project.yml` | XcodeGen spec for the project. |
 
-Build the dictionary once (`python3 -I scripts/build_dict.py`), then from `ios/`:
+## What works
 
-```sh
-swift test
-```
+Pinyin typing with tone-coloured gloss cards (one tone badge per syllable); partial commits; space picks the top card;
+`'` for syllable breaks; "did you mean xi'an" chips; learned ranking after two picks; tone mode (1-5 buttons);
+EN→中 reverse lookup with pinyin fallback; 拼 pinyin-on-cards; 简/繁; measure-word hints; More drawer
+(HSK level, components, compounds, speaker, save to deck); review prompts when a deck word is due; the deck list
+(tap to type, swipe to remove); symbols layer; return-key labels; system keyboard for passwords.
+The deck lives in the keyboard's own storage (a small JSON file), so no App Group is needed.
 
-With only the Command Line Tools installed, the `Testing` framework needs explicit paths:
+## Not yet ported
 
-```sh
-D=/Library/Developer/CommandLineTools/Library/Developer
-swift test -Xswiftc -F -Xswiftc $D/Frameworks -Xlinker -F -Xlinker $D/Frameworks \
-  -Xlinker -rpath -Xlinker $D/Frameworks -Xlinker -rpath -Xlinker $D/usr/lib
-```
-
-Tests skip themselves if the dictionary has not been built. Set `LEARNER_DICT` to use another file.
-
-## What is left
-
-Everything below needs Xcode (Mac App Store, several GB) and, for a real iPhone, an Apple Developer account.
-The iOS Simulator is free.
-
-1. **Xcode project** with a container app and a Keyboard Extension target that links `LearnerCore`
-   and bundles `learner_dict.sqlite` (open it straight from the extension bundle; no copy needed).
-2. **Keyboard UI** in UIKit: QWERTY, the composing strip, gloss cards, tone pills, the More drawer.
-   The Android views in `app/src/main/java/.../ui/` are the reference.
-3. **Companion app**: setup help, review deck, drills, CSV/Anki export. Store progress in SwiftData or
-   Core Data, or GRDB if you want to mirror the Room tables.
-4. **Speech** with `AVSpeechSynthesizer` (zh-CN), replacing Android TextToSpeech.
-
-## iOS differences to design for
-
-- **Globe key**: use `needsInputModeSwitchKey` / `handleInputModeList(from:with:)`; iOS provides the picker.
-- **No "open the app" from a keyboard.** Extensions cannot launch their container app through a public API,
-  so the Android "View deck" menu and "Deck ›" pill need another design: show the deck inside the keyboard,
-  or tell the user to open the app.
-- **Sharing the deck with the app** needs an App Group. Apple's documentation says a keyboard without
-  "Allow Full Access" cannot share a container with its app. Check this on a device before relying on it;
-  the review prompt could fall back to keyboard-only storage.
-- **Password and secure fields**: iOS swaps in the system keyboard automatically.
-- **Memory**: keyboard extensions have a small memory limit. SQLite reads on demand, which suits this design;
-  measure on a device.
-- **Long-press space menu**: iOS keyboards usually use long-press for trackpad-style cursor movement.
-  Decide whether to keep the menu.
+Tone drill, tone-frequency stats, CSV/Anki export, the overflow grid (the Android ▼ button),
+key-press previews, and haptics (which need Full Access on iOS). The deck is not shared with the app.
+iOS also has no equivalent of the Android long-press-space menu or "open the app from the keyboard",
+so the Deck button opens the deck inside the keyboard instead.

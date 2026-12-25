@@ -1,0 +1,84 @@
+name: LearnersPinyin
+options:
+  bundleIdPrefix: com.learnerspinyin
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # To run on your own iPhone, pick your free Personal Team under Signing & Capabilities for both targets.
+    CODE_SIGN_STYLE: Automatic
+packages:
+  LearnerCore:
+    path: .
+targets:
+  LearnersPinyin:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: LearnersKeyboard
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.learnerspinyin.ios
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Learner's Pinyin"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+  LearnersKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+      - path: ../app/src/main/assets/learner_dict.sqlite
+        buildPhase: resources
+    dependencies:
+      - package: LearnerCore
+    preBuildScripts:
+      - name: Check dictionary
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ ! -f "$SRCROOT/../app/src/main/assets/learner_dict.sqlite" ]; then
+            echo "error: dictionary missing. Run: python3 -I scripts/build_dict.py (from the repo root)"
+            exit 1
+          fi
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: "Learner's Pinyin"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrimaryLanguage: zh-Hans
+            RequestsOpenAccess: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.learnerspinyin.ios.keyboard
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Keyboard/Info.plist
+  LearnersUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LearnersPinyin
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.learnerspinyin.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LearnersPinyin:
+    build:
+      targets:
+        LearnersPinyin: all
+    test:
+      targets: [LearnersUITests]

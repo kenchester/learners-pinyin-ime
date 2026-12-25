@@ -58,7 +58,7 @@ Conventions the engine relies on: `pinyin_plain` writes ü as `v`; `pinyin_num` 
 ## Layout
 
 - `scripts/build_dict.py` - lexicon pipeline
-- `ios/` - Swift port of the engine (`LearnerCore`)
+- `ios/` - iPhone keyboard, Swift port of the engine (`LearnerCore`)
 - `engine/` - `LexiconRepository` (SQLite + LRU), `PinyinSegmenter`, `ClassifierPredictor`
 - `ui/` - keyboard container, QWERTY view, gloss-card adapter, More drawer
 - `service/LearnersPinyinService.kt` - the IME
@@ -68,7 +68,7 @@ The lexicon is plain SQLite with no Android dependencies, so an iOS keyboard can
 
 ## iOS
 
-The engine is ported to Swift and tested (`ios/`). The keyboard extension is not built yet; see [ios/README.md](ios/README.md).
+An iPhone keyboard (free to build and run, no paid developer account) lives in `ios/`; see [ios/README.md](ios/README.md).
 
 ## Contributing
 

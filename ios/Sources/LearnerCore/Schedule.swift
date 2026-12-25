@@ -1,22 +1,5 @@
 import Foundation
 
-/// One saved word's learning state. Times are milliseconds since 1970, as on Android.
-public struct WordProgress: Equatable {
-    public var simplified: String
-    public var inDeck: Bool
-    public var box: Int
-    public var reviewCount: Int
-    public var lookupCount: Int
-    public var lastLookupAt: Int64
-    public var lastReviewedAt: Int64
-
-    public init(simplified: String, inDeck: Bool = true, box: Int = 0, reviewCount: Int = 0,
-                lookupCount: Int = 1, lastLookupAt: Int64 = 0, lastReviewedAt: Int64 = 0) {
-        self.simplified = simplified; self.inDeck = inDeck; self.box = box; self.reviewCount = reviewCount
-        self.lookupCount = lookupCount; self.lastLookupAt = lastLookupAt; self.lastReviewedAt = lastReviewedAt
-    }
-}
-
 /// Leitner spacing shared by the keyboard's review prompt and the app's drill.
 public enum Schedule {
     private static let hour: Int64 = 3_600_000
