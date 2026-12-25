@@ -1,80 +1,38 @@
-# Learner's Pinyin IME
+# Learner's Pinyin
 
-Android keyboard for Mandarin learners: vertical gloss cards, tone colours, a More drawer
-(radicals, compounds), English-to-pinyin lookup, measure-word hints, and a review deck of
-the words you looked up. Spec: [PRD.md](PRD.md).
+A pinyin keyboard for people learning Mandarin. As you type, every word appears as a card with its meaning and
+its tones in colour, so you learn the word while you type it. It works offline and has no ads or tracking.
 
-## Build and run
+## Install
 
-You need JDK 17, the Android SDK (platform 35, build-tools 35.0.0) and Python 3.
+| Your phone | Guide |
+| --- | --- |
+| **Android** | **[README_ANDROID.md](README_ANDROID.md)** |
+| **iPhone** | **[README_IOS.md](README_IOS.md)** |
 
-The dictionary database is not in this repository (see [DATA_SOURCES.md](DATA_SOURCES.md)),
-so build it first. This downloads the sources into `build/raw/`:
+There is no app-store version and no ready-made download yet. Each guide walks through building and installing it yourself
+for free, step by step, written for people who do not program. Android is the quicker of the two; iPhone needs a Mac.
 
-```sh
-git clone https://github.com/kenchester/learners-pinyin-ime.git
-cd learners-pinyin-ime
-python3 -I scripts/build_dict.py
-```
+## What it does
 
-Then point Gradle at your SDK (set `ANDROID_HOME`, or put `sdk.dir=/path/to/sdk` in `local.properties`) and build:
+- Vertical gloss cards: hanzi, up to three meanings, and one coloured tone badge per syllable.
+- Tap the top of a card to type the word; tap the bottom for **More**: character parts, compounds, speech, save to your deck.
+- Tone mode (type `tian2`), English lookup (`EN→中`), "did you mean xi'an?" chips, measure-word hints, simplified/traditional.
+- Your lookups become a review deck: quick prompts while you type, a flip drill, a tone drill, tone statistics, CSV and Anki export.
+- Words you pick twice rise to the top next time.
 
-```sh
-./gradlew testDebugUnitTest assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+## For developers
 
-Open the app and follow the Setup tab (enable the keyboard, choose it, try it).
-On a phone, first enable Developer options and USB debugging, plug in, and approve the prompt.
+The project is MIT licensed; the dictionary data it downloads has its own terms ([DATA_SOURCES.md](DATA_SOURCES.md)).
 
-## The dictionary
+- Android (Kotlin): `app/`. Build: `./gradlew testDebugUnitTest assembleDebug` (the first build creates the dictionary).
+- iPhone (Swift/UIKit): `ios/`, see [ios/README.md](ios/README.md).
+- The dictionary pipeline is `scripts/build_dict.py`. Product spec: [PRD.md](PRD.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```sh
-python3 -I scripts/build_dict.py          # writes app/src/main/assets/learner_dict.sqlite
-python3 -I scripts/build_dict.py --verify # checks an existing build
-```
-
-Conventions the engine relies on: `pinyin_plain` writes ü as `v`; `pinyin_num` is space-separated;
+Conventions the engines rely on: `pinyin_plain` writes ü as `v`; `pinyin_num` is space-separated;
 `components` is `formula\nhint`; `gloss_index` powers the `EN→中` lookup.
-
-## Using it
-
-- Type pinyin; tap a card to commit, space commits the top card, `'` forces a syllable break (`xi'an`).
-- Picking a word that covers only the front of the buffer commits it and keeps composing the rest.
-- **Tone: On** shows 1-5 buttons (with tone marks) in the strip; `tian2` then returns only tone-2 characters.
-- **EN→中** looks up by English meaning (`increase` -> 增加 zēngjiā); if nothing matches it falls back to pinyin.
-- **拼** shows tone-coloured pinyin on every card (remembered between sessions).
-- After a number or 这/那/哪 the strip offers measure words.
-- Tap the bottom half of a card (or long-press it) to open **More**; tap the top half to pick the word.
-  The first time a word is opened it is saved to the Review deck automatically; the star toggles it.
-  The drawer also has **Deck ›** (opens the app) and a speaker button (Android text-to-speech).
-- Hold **space** for a menu with **View deck**; tap the globe for the keyboard picker.
-- Ambiguous splits: typing `xian` offers an `xi'an 西安` chip. Words you pick twice rise to the top of their group.
-- When a deck word is due and nothing is being typed, a review prompt fills the empty strip
-  (reveal, then Again / Got it; "Skip 1h" snoozes). Spacing is Leitner: 1 h, 1 d, 3 d, 7 d, 14 d.
-- The Review deck tab has the lookup list, tone-frequency stats, a flip drill, a tone drill, and CSV / Anki export.
-- The deck and your picks are included in Android Auto Backup; the 30 MB dictionary copy is not.
-
-## Layout
-
-- `scripts/build_dict.py` - lexicon pipeline
-- `ios/` - iPhone keyboard, Swift port of the engine (`LearnerCore`)
-- `engine/` - `LexiconRepository` (SQLite + LRU), `PinyinSegmenter`, `ClassifierPredictor`
-- `ui/` - keyboard container, QWERTY view, gloss-card adapter, More drawer
-- `service/LearnersPinyinService.kt` - the IME
-- `companion/` - setup + review app, Room `UserProgressDb`, exports
-
-The lexicon is plain SQLite with no Android dependencies, so an iOS keyboard can reuse it unchanged.
-
-## iOS
-
-An iPhone keyboard (free to build and run, no paid developer account) lives in `ios/`; see [ios/README.md](ios/README.md).
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-The code is under the [MIT License](LICENSE). The dictionary data you download when building
-has its own terms, listed in [DATA_SOURCES.md](DATA_SOURCES.md). The MIT License does not cover it.
+The code is under the [MIT License](LICENSE). The dictionary data you download when building has its own terms,
+listed in [DATA_SOURCES.md](DATA_SOURCES.md). The MIT License does not cover it.
