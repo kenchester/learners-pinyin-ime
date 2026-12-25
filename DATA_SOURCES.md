@@ -7,7 +7,7 @@ this repository, and the MIT License on the code does not apply to them.
 | Source | Used for | Terms |
 | --- | --- | --- |
 | [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) | Words, pinyin, definitions | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [SUBTLEX-CH](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch) | Word frequencies | No published license. The authors gave the project owner permission for **free, educational use** (see below) |
+| [SUBTLEX-CH](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch) | Word frequencies | No published license. This project is for free, educational use; ask the authors about any commercial use |
 | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) `dictionary.txt` | Character components and hints | LGPL 3.0 or later |
 | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | HSK 3.0 level tags | MIT |
 
@@ -18,9 +18,8 @@ Frequencies Based on Film Subtitles. *PLoS ONE*, 5(6), e10729.
 
 A built app contains the database, so sharing one means meeting every term above:
 
-- **SUBTLEX-CH:** the project owner obtained the authors' permission to include the frequencies in a free app for
-  educational use. That permission does not cover selling the app or using it commercially. If you fork this project for
-  anything other than free educational use, ask the authors yourself. Cite: Cai, Q., & Brysbaert, M. (2010), as above.
+- **SUBTLEX-CH:** this project is for free, educational use. The authors should be asked about any commercial fork or
+  use of this repo. Cite: Cai, Q., & Brysbaert, M. (2010), as above.
 - **CC-CEDICT** (CC BY-SA 4.0): credit it, and share the resulting dictionary under the same licence. The released
   dictionary is therefore **CC BY-SA 4.0**; it is built from this repository's `scripts/build_dict.py`.
 - **Make Me a Hanzi** (LGPL 3.0 or later): the character-parts data is used unmodified in structure; its licence text is at

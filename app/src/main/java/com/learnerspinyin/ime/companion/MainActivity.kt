@@ -165,10 +165,10 @@ class MainActivity : Activity() {
             col.addView(text(
                 "Free and open source (MIT): github.com/kenchester/learners-pinyin-ime. Works offline and collects nothing.\n\n" +
                     "Dictionary data: CC-CEDICT (CC BY-SA 4.0, mdbg.net); word frequencies from SUBTLEX-CH by Cai & Brysbaert " +
-                    "(2010), used with the authors' permission for free educational use; character parts from Make Me a Hanzi " +
-                    "(LGPL 3.0 or later); HSK 3.0 levels from complete-hsk-vocabulary (MIT). The dictionary in this app is " +
-                    "shared under CC BY-SA 4.0, and because of the SUBTLEX-CH permission this app must stay free. Full details " +
-                    "and the build script are in the project.",
+                    "(2010); this app is for free, educational use, and the authors should be asked about any commercial fork " +
+                    "or use of this repo; character parts from Make Me a Hanzi (LGPL 3.0 or later); HSK 3.0 levels from " +
+                    "complete-hsk-vocabulary (MIT). The dictionary in this app is shared under CC BY-SA 4.0. Full details and " +
+                    "the build script are in the project.",
                 12f, palette.textSecondary))
             view = ScrollView(this@MainActivity).apply { addView(col); isFillViewport = true }
         }

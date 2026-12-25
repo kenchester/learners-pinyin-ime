@@ -6,7 +6,7 @@
 
 1. On your Android phone, open this link in Chrome:
    **<https://github.com/kenchester/learners-pinyin-ime/releases/latest>**
-2. Scroll to **Assets** and tap **learners-pinyin-0.5.0.apk** (the file name ends in `.apk`). If the number differs, take the newest.
+2. Scroll to **Assets** and tap **learners-pinyin-0.5.1.apk** (the file name ends in `.apk`). If the number differs, take the newest.
 3. Chrome may say the file "can harm your device". That message appears for every app that is not from the Play Store.
    Tap **Download anyway** (or **OK**).
 4. When the download finishes, tap **Open**. If you miss it, open the **Downloads** app and tap the file.
