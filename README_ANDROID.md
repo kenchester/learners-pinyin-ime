@@ -1,12 +1,51 @@
 # Install Learner's Pinyin on Android
 
-**You do not need to know how to program.** There is no ready-made download yet, so you build the app once on a
-computer and send it to your phone. Expect about 30 minutes, most of it waiting. You do this once.
+**You do not need to know how to program.** It is free, works offline, and collects nothing.
 
-**What you need**
-- An Android phone (Android 8 or newer) and a USB cable
-- A computer: Windows, Mac or Linux, with an internet connection and about 10 GB free
-- No accounts and nothing to pay for
+## The easy way: download it (about 5 minutes, no computer needed)
+
+1. On your Android phone, open this link in Chrome:
+   **<https://github.com/kenchester/learners-pinyin-ime/releases/latest>**
+2. Scroll to **Assets** and tap **learners-pinyin-0.5.0.apk** (the file name ends in `.apk`). If the number differs, take the newest.
+3. Chrome may say the file "can harm your device". That message appears for every app that is not from the Play Store.
+   Tap **Download anyway** (or **OK**).
+4. When the download finishes, tap **Open**. If you miss it, open the **Downloads** app and tap the file.
+5. Android may say your phone is not allowed to install unknown apps from Chrome. Tap **Settings**, switch on
+   **Allow from this source**, press back, and tap **Install**.
+6. Google Play Protect may say **"App blocked"** or **"Unrecognised app"** because the app is new and not in the Play Store.
+   Tap **More details**, then **Install anyway**. If a **Scan app** option appears, you can use it first.
+7. Tap **Open**. Go to **[Turn the keyboard on](#turn-the-keyboard-on)** below.
+
+**Updating:** download the newest file the same way and install it over the old one. Your saved words stay.
+**Removing:** uninstall it like any app. This also deletes your saved words.
+
+## Turn the keyboard on
+
+1. In the app, open the **Setup** tab. Press **Open keyboard settings** and switch on Learner's Pinyin, then come back and press **Choose keyboard** and select it.
+2. Open any app where you type, tap a text box, and pick **Learner's Pinyin** from the keyboard menu
+   (the keyboard icon at the bottom right, or the globe key).
+3. Type `nihao` and tap a card. If a Chinese word appears, you are done.
+
+Prefer to do it by hand? Settings > System > Keyboard > On-screen keyboard > Manage on-screen keyboards, and turn on Learner's Pinyin.
+
+## Using it
+
+- Type pinyin. Each card shows the word, its meaning, and its tones as coloured numbers (1 blue, 2 green, 3 purple, 4 red).
+- Tap the **top** of a card to type that word. Tap the **bottom** (or hold) to see more: parts, example compounds, a speaker button, and a star to save the word.
+- Saved words come back as quick review prompts when you are not typing. Open the app for the full review deck, drills and exports.
+- Hold the **space bar** for the "View deck" shortcut. The globe key lists your keyboards.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| "Can't install" or "App not installed" | If you had an older copy that was built differently, uninstall it first (this deletes its saved words; export them first from the Review deck tab), then install again. |
+| Chrome will not let you open the file | Open the Downloads app and tap the file there. |
+| The keyboard does not appear | Finish "Turn the keyboard on". Then tap a text box and use the keyboard icon at the bottom right to switch. |
+
+## The harder way: build it yourself
+
+Only needed if you want to change the app. The steps below use a computer.
 
 ## Part 1: Get the tools (on your computer)
 
@@ -33,34 +72,16 @@ computer and send it to your phone. Expect about 30 minutes, most of it waiting.
 4. The first build also downloads the dictionary and builds it. This takes a few minutes. Let it finish.
 5. **Learner's Pinyin** now opens on your phone.
 
-## Part 4: Turn the keyboard on
-
-1. In the app, open the **Setup** tab and press the buttons in order: **enable**, then **choose**.
-2. Open any app where you type, tap a text box, and pick **Learner's Pinyin** from the keyboard menu
-   (the keyboard icon at the bottom right, or the globe key).
-3. Type `nihao` and tap a card. If a Chinese word appears, you are done.
-
-Prefer to do it by hand? Settings > System > Keyboard > On-screen keyboard > Manage on-screen keyboards, and turn on Learner's Pinyin.
-
-## Using it
-
-- Type pinyin. Each card shows the word, its meaning, and its tones as coloured numbers (1 blue, 2 green, 3 purple, 4 red).
-- Tap the **top** of a card to type that word. Tap the **bottom** (or hold) to see more: parts, example compounds, a speaker button, and a star to save the word.
-- Saved words come back as quick review prompts when you are not typing. Open the app for the full review deck, drills and exports.
-- Hold the **space bar** for the "View deck" shortcut. The globe key lists your keyboards.
-
-## If something goes wrong
+### Build troubleshooting
 
 | What you see | What to do |
 | --- | --- |
 | Your phone is not in the device menu | Replug the cable, accept "Allow USB debugging" on the phone, try another cable, or choose "File transfer" mode in the USB notification. |
 | "SDK location not found" | Open Android Studio once and let it finish its first-run setup, then open the project again. |
-| "Dictionary missing" or a Python error | Install Python (step 2 above; on Windows tick "Add python.exe to PATH"), restart Android Studio, press Run again. |
+| "Dictionary missing" or a Python error | Install Python (Part 1; on Windows tick "Add python.exe to PATH"), restart Android Studio, press Run again. |
 | The build stops while downloading | Check your internet connection and press Run again. It continues where it left off. |
-| The keyboard does not appear | Finish Part 4. Then tap a text box and use the keyboard icon at the bottom right to switch. |
 
-**Updating:** download the new ZIP and press Run again. Your saved words stay.
-**Removing:** uninstall "Learner's Pinyin" like any app. This also deletes your saved words.
+After building, continue with [Turn the keyboard on](#turn-the-keyboard-on).
 
 ## For developers: command line
 

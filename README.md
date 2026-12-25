@@ -10,8 +10,9 @@ its tones in colour, so you learn the word while you type it. It works offline a
 | **Android** | **[README_ANDROID.md](README_ANDROID.md)** |
 | **iPhone** | **[README_IOS.md](README_IOS.md)** |
 
-There is no app-store version and no ready-made download yet. Each guide walks through building and installing it yourself
-for free, step by step, written for people who do not program. Android is the quicker of the two; iPhone needs a Mac.
+There is no app-store version. **Android has a ready-made download** (a few taps, no computer): see the Android guide.
+**iPhone** has to be built on a Mac with free tools, because Apple only allows one-tap installs for paid developer accounts.
+Both guides are written for people who do not program.
 
 ## What it does
 
